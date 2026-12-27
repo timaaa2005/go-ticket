@@ -21,8 +21,8 @@
 
     html, body {
       height: 100%;
-      background: #eef1f5;
-      color: #111827;
+      background: #e9edf2;
+      color: #1c1d21;
       overflow: hidden;
     }
 
@@ -49,688 +49,332 @@
       display: flex;
     }
 
-    .header {
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(env(safe-area-inset-top, 12px) + 10px) 16px 12px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      padding: calc(env(safe-area-inset-top, 12px) + 8px) 14px 10px;
+      background: #ffffff;
     }
 
-    .header.blue-fade {
-      background: linear-gradient(180deg, #b8e0ff 0%, #e5f3ff 68%, #ffffff 100%);
+    .topbar.ticket-sky {
+      background: linear-gradient(180deg, #b6defd 0%, #dff1ff 58%, #f6fbff 100%);
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+      width: 40px;
+      height: 40px;
       border: none;
+      border-radius: 50%;
       background: transparent;
+      color: #1c1d21;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #111827;
     }
 
-    .header-center {
+    .topbar-center {
       text-align: center;
       flex: 1;
     }
 
-    .header-title {
+    .topbar-title {
       font-size: 17px;
       font-weight: 600;
       line-height: 1.2;
     }
 
-    .header-subtitle {
+    .topbar-sub {
       font-size: 12px;
-      color: #6b7280;
+      color: #6f747d;
       margin-top: 2px;
     }
 
-    /* Транспорт */
-    .transport-map {
+    /* Экран 1: Транспорт */
+    .map-area {
       position: relative;
-      min-height: 300px;
+      height: 356px;
       background:
-        linear-gradient(180deg, #d7ecff 0%, #f4f3ef 38%, #f6f5f1 100%);
-      padding: calc(env(safe-area-inset-top, 12px) + 10px) 16px 38px;
+        radial-gradient(circle at 22% 18%, #cde6ff 0%, transparent 45%),
+        linear-gradient(180deg, #e7f2fc 0%, #f5f4f0 32%, #f7f6f2 100%);
+      padding: calc(env(safe-area-inset-top, 12px) + 10px) 14px 16px;
       overflow: hidden;
     }
 
-    .map-grid {
+    .map-blocks { position: absolute; inset: 0; pointer-events: none; }
+    .block {
       position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.75) 2px, transparent 2px),
-        linear-gradient(to bottom, rgba(255,255,255,0.75) 2px, transparent 2px);
-      background-size: 56px 56px;
-      pointer-events: none;
-    }
-
-    .map-top-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .transport-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .bus-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: #ff5a1f;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-
-    .transport-brand h1 {
-      font-size: 25px;
-      font-weight: 700;
-      line-height: 1.05;
-    }
-
-    .transport-brand p {
-      font-size: 13px;
-      color: #374151;
-      margin-top: 2px;
-    }
-
-    .map-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .map-floating-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      border: none;
-      background: #fff;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .map-bottom-btns {
-      position: relative;
-      z-index: 2;
-      margin-top: 128px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .circle-float {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: #fff;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .transport-sheet {
-      position: relative;
-      z-index: 3;
-      margin-top: -22px;
-      background: #fff;
-      border-radius: 24px 24px 0 0;
-      padding: 10px 16px 32px;
-      box-shadow: 0 -8px 24px rgba(0,0,0,0.06);
-    }
-
-    .grabber {
-      width: 38px;
-      height: 4px;
-      border-radius: 999px;
-      background: #d1d5db;
-      margin: 0 auto 14px;
-    }
-
-    .search-pill {
-      background: #f3f4f6;
-      border-radius: 18px;
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 18px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 14px;
-    }
-
-    .place-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 4px;
-      border-bottom: 1px solid #f1f2f4;
-    }
-
-    .place-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #f3f4f6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .place-row b {
-      display: block;
-      font-size: 16px;
-      font-weight: 500;
-    }
-
-    .place-row span {
-      font-size: 13px;
-      color: #6b7280;
-    }
-
-    .transport-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .tickets-box {
-      background: #f4f5f7;
-      border: none;
-      border-radius: 20px;
-      padding: 16px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 154px;
-      cursor: pointer;
-    }
-
-    .tickets-box b {
-      font-size: 20px;
-      font-weight: 700;
-      display: block;
-    }
-
-    .tickets-box span {
-      font-size: 13px;
-      color: #6b7280;
-      margin-top: 2px;
-      display: block;
-    }
-
-    .tickets-bus-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #007aff;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 16px;
-    }
-
-    .pay-box {
-      background: #f4f5f7;
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 154px;
-    }
-
-    .pay-box b {
-      font-size: 20px;
-      font-weight: 700;
-      display: block;
-    }
-
-    .pay-box span {
-      font-size: 13px;
-      color: #6b7280;
-      margin-top: 2px;
-      display: block;
-    }
-
-    .yellow-btn {
-      margin-top: 16px;
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 12px;
-      background: #fce000;
-      color: #111827;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .promo-banner {
-      margin-top: 14px;
-      border-radius: 22px;
-      padding: 20px;
-      color: #fff;
-      background: linear-gradient(135deg, #5a229b 0%, #8e24aa 60%, #4a148c 100%);
-    }
-
-    .promo-banner h3 {
-      font-size: 24px;
-      line-height: 1.1;
-      margin: 10px 0 6px;
-    }
-
-    .promo-banner p {
+      background: #eceae4;
+      border-radius: 6px;
+      color: #9b9890;
       font-size: 12px;
-      opacity: 0.9;
-    }
-
-    /* Мои заказы */
-    .orders-pad {
-      padding: 4px 16px 32px;
-    }
-
-    .day-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #6b7280;
-      margin: 16px 0 8px;
-    }
-
-    .order-card {
-      background: #f5f6f8;
-      border-radius: 20px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-    }
-
-    .order-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .order-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .order-bus {
-      width: 44px;
-      height: 36px;
-      border-radius: 10px;
-      background: #e6f2ff;
-      color: #007aff;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      flex-shrink: 0;
     }
 
-    .order-title {
-      font-size: 17px;
-      font-weight: 600;
+    .map-header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; }
+    .transport-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .transport-title-wrap h1 { font-size: 27px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.05; }
+    .transport-addr { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: #2f333a; margin-top: 3px; }
+    .map-stack { display: flex; flex-direction: column; gap: 8px; }
+    .map-sq-btn {
+      width: 42px; height: 42px; border: none; border-radius: 13px;
+      background: #ffffff; box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .map-nav-row { position: absolute; left: 14px; right: 14px; bottom: 34px; z-index: 2; display: flex; justify-content: space-between; }
+    .map-round-btn {
+      width: 44px; height: 44px; border: none; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1c1d21;
     }
 
-    .order-status {
-      font-size: 13px;
-      color: #6b7280;
-      margin-top: 2px;
+    .sheet {
+      position: relative; z-index: 3; margin-top: -22px; background: #ffffff;
+      border-radius: 24px 24px 0 0; padding: 8px 14px 28px; box-shadow: 0 -8px 24px rgba(0,0,0,0.05);
+    }
+    .handle { width: 38px; height: 4px; border-radius: 999px; background: #d3d6dc; margin: 0 auto 12px; }
+    .search-bar {
+      height: 54px; border-radius: 18px; background: #f3f4f6; padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    }
+    .search-left { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; color: #26282e; }
+    .addr-row { display: flex; align-items: center; gap: 14px; padding: 13px 6px; border-bottom: 1px solid #f0f1f4; }
+    .addr-row:last-of-type { border-bottom: none; }
+    .addr-row b { display: block; font-size: 16px; font-weight: 500; }
+    .addr-row span { font-size: 13px; color: #7c818a; }
+
+    .grid-cards { display: grid; grid-template-columns: 1fr 1.28fr; gap: 10px; margin-top: 10px; }
+    .card-tickets, .card-pay {
+      border: none; border-radius: 20px; background: #f4f5f7; padding: 16px;
+      text-align: left; display: flex; flex-direction: column; justify-content: space-between; min-height: 158px;
+    }
+    .card-tickets { cursor: pointer; }
+    .card-tickets b, .card-pay b { font-size: 20px; font-weight: 700; display: block; }
+    .card-tickets span, .card-pay span { font-size: 13px; color: #7c818a; display: block; margin-top: 3px; }
+    .btn-yellow {
+      width: 100%; margin-top: 14px; border: none; border-radius: 14px; padding: 13px 10px;
+      background: #fce000; color: #1c1d21; font-size: 15px; font-weight: 600; cursor: pointer;
     }
 
-    .order-status.canceled {
-      color: #ef4444;
+    .plus-banner {
+      margin-top: 12px; border-radius: 22px; padding: 20px 18px; color: #ffffff;
+      background: linear-gradient(125deg, #4b1d8f 0%, #7d26a8 58%, #3c136e 100%); position: relative; overflow: hidden;
     }
+    .plus-pill { position: absolute; top: 14px; right: 14px; font-size: 11px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.22); }
+    .plus-brand { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .plus-banner h2 { font-size: 28px; line-height: 1.06; max-width: 240px; margin-bottom: 8px; }
+    .plus-banner p { font-size: 12px; line-height: 1.3; opacity: 0.9; max-width: 250px; }
 
-    .order-price {
-      font-size: 17px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .order-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    /* Экран 2: Мои заказы */
+    .orders-list { padding: 2px 14px 32px; }
+    .day-title { font-size: 14px; font-weight: 500; color: #767b84; margin: 16px 0 8px; }
+    .order-box { background: #f5f6f8; border-radius: 20px; padding: 14px 16px; margin-bottom: 10px; }
+    .order-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .order-info { display: flex; align-items: center; gap: 12px; }
+    .order-title { font-size: 17px; font-weight: 600; }
+    .order-sub { font-size: 13px; color: #767b84; margin-top: 2px; }
+    .order-sub.red { color: #e5484d; }
+    .order-sum { font-size: 17px; font-weight: 500; white-space: nowrap; }
+    .order-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .order-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 10px;
-      background: #e9ebee;
-      color: #111827;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      border: none; border-radius: 14px; background: #e9ebee; color: #1c1d21; padding: 11px 10px;
+      font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
     }
 
-    /* Оплата */
-    .pay-center {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
+    /* Экран 3: Оплата проезда (как на скрине) */
+    .pay-page { padding: 12px 16px 32px; }
+    .pay-h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .pay-sub { font-size: 17px; line-height: 1.28; color: #2b2d33; max-width: 300px; margin-bottom: 20px; }
+    .transport-skeleton {
+      width: 100%; height: 76px; border-radius: 22px; background: #f2f2f4;
+      border: none; margin-bottom: 12px; padding: 0 18px;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    }
+    .transport-skeleton.ready { background: #eef4fb; }
+    .transport-skeleton b { font-size: 17px; display: block; text-align: left; }
+    .transport-skeleton span { font-size: 13px; color: #6f747d; }
+    .pay-form-card {
+      margin-top: 12px; background: #f5f6f8; border-radius: 20px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
     }
 
-    .spinner {
-      width: 44px;
-      height: 44px;
-      border: 4px solid #e5e7eb;
-      border-top-color: #007aff;
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-      margin-bottom: 16px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Билет */
-    .ticket-scroll {
-      padding: 8px 16px 110px;
-    }
-
-    .ticket-top {
+    /* Экран 4: Мои билеты */
+    .ticket-body { padding: 6px 14px 108px; }
+    .ticket-card-top {
       background: linear-gradient(135deg, #007aff 0%, #0095ff 100%);
-      color: #ffffff;
-      border-radius: 28px 28px 0 0;
-      padding: 28px 20px 26px;
-      text-align: center;
-      transition: background 0.35s ease;
+      color: #ffffff; border-radius: 26px 26px 0 0; padding: 28px 20px 26px;
+      text-align: center; transition: background 0.35s ease;
+    }
+    .ticket-card-top.expired { background: #8ecdf7; }
+    .ticket-bus { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+    .ticket-route { font-size: 16px; line-height: 1.28; max-width: 245px; margin: 0 auto; }
+
+    .ticket-tear { position: relative; height: 20px; background: #efefef; display: flex; align-items: center; padding: 0 18px; }
+    .ticket-tear::before, .ticket-tear::after {
+      content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; border-radius: 50%; background: #ffffff;
+    }
+    .ticket-tear::before { left: -10px; }
+    .ticket-tear::after { right: -10px; }
+    .tear-dash { width: 100%; border-top: 2px dashed #d5d8de; }
+
+    .ticket-card-bottom { background: #efefef; border-radius: 0 0 26px 26px; padding: 40px 14px 52px; text-align: center; }
+    .timer-caption { font-size: 22px; font-weight: 600; color: #6b7078; margin-bottom: 18px; }
+    .timer-flex { display: flex; align-items: flex-start; justify-content: center; gap: 6px; }
+    .t-col { display: flex; flex-direction: column; align-items: center; }
+    .t-pair { display: flex; gap: 4px; }
+    .t-digit {
+      width: 34px; height: 54px; border-radius: 10px; background: #f8f9fa;
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Barlow Condensed", sans-serif; font-size: 40px; font-weight: 600;
+      color: #4f545c; font-variant-numeric: tabular-nums;
+    }
+    .t-colon { font-family: "Barlow Condensed", sans-serif; font-size: 38px; font-weight: 600; color: #4f545c; line-height: 52px; }
+    .t-label { font-size: 12px; color: #8b9199; margin-top: 8px; }
+
+    .details-head-row { display: flex; align-items: center; justify-content: space-between; margin: 26px 0 12px; }
+    .details-heading { font-size: 22px; font-weight: 700; }
+    .edit-link-btn {
+      border: none; background: #eef2f7; color: #007aff; font-size: 14px; font-weight: 600;
+      padding: 7px 12px; border-radius: 12px; cursor: pointer;
+    }
+    .detail-row { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid #f0f1f3; }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-k { font-size: 13px; color: #8b9199; }
+    .detail-v { font-size: 17px; font-weight: 500; margin-top: 2px; }
+
+    .summary-box { background: #f5f5f5; border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .actions-box { background: #f5f5f5; border-radius: 18px; overflow: hidden; }
+    .action-item { display: flex; align-items: center; gap: 12px; padding: 16px 18px; font-size: 16px; font-weight: 500; border-bottom: 1px solid #e9e9eb; cursor: pointer; }
+    .action-item:last-child { border-bottom: none; }
+
+    .sticky-footer {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px; padding: 12px 14px calc(env(safe-area-inset-bottom, 12px) + 8px);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); z-index: 30;
+    }
+    .buy-again {
+      width: 100%; height: 54px; border: none; border-radius: 16px; background: #f1f2f4; color: #1c1d21;
+      font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
     }
 
-    .ticket-top.expired {
-      background: #8ecdf7;
+    /* Модалка редактирования */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+      display: none; align-items: flex-end; justify-content: center; z-index: 60;
     }
-
-    .bus-title {
-      font-size: 30px;
-      font-weight: 700;
-      margin-bottom: 6px;
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 430px; max-height: 88%; overflow-y: auto;
+      background: #ffffff; border-radius: 24px 24px 0 0; padding: 18px 16px 28px;
     }
-
-    .bus-route {
-      font-size: 16px;
-      line-height: 1.3;
-      max-width: 250px;
-      margin: 0 auto;
+    .modal-title { font-size: 19px; font-weight: 700; margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: #6f747d; margin-bottom: 5px; }
+    .field input {
+      width: 100%; height: 44px; border: 1px solid #d9dde3; border-radius: 12px;
+      padding: 0 12px; font-size: 15px; color: #1c1d21; background: #f9fafb;
     }
-
-    .ticket-notch {
-      position: relative;
-      height: 20px;
-      background: #efefef;
-      display: flex;
-      align-items: center;
-      padding: 0 18px;
-    }
-
-    .ticket-notch::before,
-    .ticket-notch::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .ticket-notch::before { left: -10px; }
-    .ticket-notch::after { right: -10px; }
-
-    .notch-line {
-      width: 100%;
-      border-top: 2px dashed #d4d7dc;
-    }
-
-    .ticket-bottom {
-      background: #efefef;
-      border-radius: 0 0 28px 28px;
-      padding: 40px 16px 52px;
-      text-align: center;
-    }
-
-    .timer-label {
-      font-size: 22px;
-      font-weight: 600;
-      color: #6b7280;
-      margin-bottom: 18px;
-    }
-
-    .timer-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .timer-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .digits {
-      display: flex;
-      gap: 4px;
-    }
-
-    .digit-box {
-      width: 34px;
-      height: 54px;
-      border-radius: 10px;
-      background: #f8f9fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 40px;
-      font-weight: 600;
-      color: #4f545c;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .colon {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 38px;
-      font-weight: 600;
-      color: #4f545c;
-      line-height: 52px;
-    }
-
-    .unit {
-      font-size: 12px;
-      color: #8b9199;
-      margin-top: 8px;
-    }
-
-    .section-title {
-      font-size: 22px;
-      font-weight: 700;
-      margin: 26px 0 12px;
-    }
-
-    .detail-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 0;
-      border-bottom: 1px solid #f0f1f3;
-    }
-
-    .detail-label {
-      font-size: 13px;
-      color: #8b9199;
-    }
-
-    .detail-value {
-      font-size: 17px;
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    .price-card {
-      background: #f5f5f5;
-      border-radius: 18px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .actions-card {
-      background: #f5f5f5;
-      border-radius: 18px;
-      overflow: hidden;
-    }
-
-    .action-row {
-      padding: 16px 18px;
-      font-size: 16px;
-      font-weight: 500;
-      border-bottom: 1px solid #e9e9eb;
-    }
-
-    .action-row:last-child {
-      border-bottom: none;
-    }
-
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 430px;
-      padding: 12px 16px calc(env(safe-area-inset-bottom, 12px) + 8px);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      z-index: 30;
-    }
-
-    .buy-more-btn {
-      width: 100%;
-      height: 54px;
-      border: none;
-      border-radius: 16px;
-      background: #f1f2f4;
-      color: #111827;
-      font-size: 17px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 14px; }
+    .btn-secondary { height: 46px; border: none; border-radius: 14px; background: #eef0f3; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-primary { height: 46px; border: none; border-radius: 14px; background: #007aff; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute;visibility:hidden">
+    <symbol id="ico-back" viewBox="0 0 24 24">
+      <path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-reset" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-bus-orange" viewBox="0 0 44 44">
+      <rect width="44" height="44" rx="12" fill="#ff5a1f"/>
+      <rect x="11" y="10" width="22" height="20" rx="5" fill="#ffffff"/>
+      <rect x="14" y="13" width="16" height="8" rx="2" fill="#ff5a1f"/>
+      <circle cx="16" cy="26" r="2" fill="#ff5a1f"/>
+      <circle cx="28" cy="26" r="2" fill="#ff5a1f"/>
+    </symbol>
+    <symbol id="ico-bus-blue" viewBox="0 0 44 36">
+      <rect x="4" y="4" width="36" height="24" rx="6" fill="#007aff"/>
+      <rect x="8" y="8" width="28" height="10" rx="2.5" fill="#ffffff"/>
+      <circle cx="12" cy="24" r="2.2" fill="#ffffff"/>
+      <circle cx="32" cy="24" r="2.2" fill="#ffffff"/>
+      <rect x="10" y="30" width="24" height="3" rx="1.5" fill="#1c1d21"/>
+    </symbol>
+    <symbol id="ico-qr" viewBox="0 0 24 24">
+      <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm9-2h2v3h-2v-3zm4 0h3v2h-3v-2zm-2 4h5v3h-5v-3zm-2 1h1v2h-1v-2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-headphones" viewBox="0 0 24 24">
+      <path d="M4 13a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="2.5" y="13" width="4" height="6.5" rx="2" fill="currentColor"/>
+      <rect x="17.5" y="13" width="4" height="6.5" rx="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-receipt" viewBox="0 0 24 24">
+      <path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22V2zm3 5v2h6V7H9zm0 4v2h6v-2H9z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
   <div class="app">
     <!-- Экран 1: Транспорт -->
     <section id="screen-transport" class="screen">
-      <div class="transport-map">
-        <div class="map-grid"></div>
-        <div class="map-top-bar">
-          <div class="transport-brand">
-            <div class="bus-badge">🚌</div>
+      <div class="map-area">
+        <div class="map-blocks">
+          <div class="block" style="left:60%;top:18%;width:84px;height:44px;">26Б</div>
+          <div class="block" style="left:45%;top:50%;width:84px;height:44px;">26Г</div>
+          <div class="block" style="left:72%;top:52%;width:72px;height:44px;">26Д</div>
+          <div class="block" style="left:50%;top:72%;width:78px;height:36px;">26E</div>
+        </div>
+        <div class="map-header">
+          <div class="transport-title-wrap">
+            <svg width="44" height="44"><use href="#ico-bus-orange"/></svg>
             <div>
               <h1>Транспорт</h1>
-              <p>улица Родины, 26Е, подъезд 1</p>
+              <div class="transport-addr">улица Родины, 26Е, подъезд 1 <b>›</b></div>
             </div>
           </div>
-          <div class="map-controls">
-            <button class="map-floating-btn" aria-label="Автобусы">🚌</button>
-            <button class="map-floating-btn" aria-label="Метро">M</button>
+          <div class="map-stack">
+            <button class="map-sq-btn" aria-label="Автобусы"><svg width="24" height="24"><use href="#ico-bus-blue"/></svg></button>
+            <button class="map-sq-btn" aria-label="Метро" style="font-weight:800;font-size:17px;">M</button>
           </div>
         </div>
-        <div class="map-bottom-btns">
-          <button class="circle-float" onclick="go('screen-orders')" aria-label="Назад">←</button>
-          <button class="circle-float" aria-label="Геолокация">➤</button>
+        <div class="map-nav-row">
+          <button class="map-round-btn" onclick="go('screen-orders')" aria-label="Назад"><svg width="22" height="22"><use href="#ico-back"/></svg></button>
+          <button class="map-round-btn" aria-label="Геолокация">➤</button>
         </div>
       </div>
 
-      <div class="transport-sheet">
-        <div class="grabber"></div>
-        <div class="search-pill">
-          <span>🔍 Куда поедем?</span>
-          <span>›</span>
+      <div class="sheet">
+        <div class="handle"></div>
+        <div class="search-bar">
+          <div class="search-left"><span>🔍</span><span>Куда поедем?</span></div>
+          <span style="font-size:22px;color:#6f747d;">›</span>
         </div>
+        <div class="addr-row"><span style="font-size:20px;">◎</span><div><b>Товарищеская 32А</b></div></div>
+        <div class="addr-row"><span style="font-size:20px;">⌂</span><div><b>Домой</b><span>улица Татарстан, 13</span></div></div>
 
-        <div class="place-row">
-          <div class="place-icon">◎</div>
-          <div>
-            <b>Товарищеская 32А</b>
-          </div>
-        </div>
-        <div class="place-row" style="border-bottom:none;">
-          <div class="place-icon">⌂</div>
-          <div>
-            <b>Домой</b>
-            <span>улица Татарстан, 13</span>
-          </div>
-        </div>
-
-        <div class="transport-grid">
-          <button class="tickets-box" onclick="go('screen-orders')">
-            <div>
-              <b>Билеты</b>
-              <span>1 активный</span>
-            </div>
-            <div class="tickets-bus-icon">🚌</div>
+        <div class="grid-cards">
+          <button class="card-tickets" onclick="go('screen-orders')">
+            <div><b>Билеты</b><span>1 активный</span></div>
+            <svg width="36" height="30"><use href="#ico-bus-blue"/></svg>
           </button>
-          <div class="pay-box">
-            <div>
-              <b>Оплата проезда</b>
-              <span>Теперь в Яндекс Go</span>
-            </div>
-            <button class="yellow-btn" onclick="go('screen-pay')">Купить билет</button>
+          <div class="card-pay">
+            <div><b>Оплата проезда</b><span>Теперь в Яндекс Go</span></div>
+            <button class="btn-yellow" onclick="go('screen-pay')">Купить билет</button>
           </div>
         </div>
 
-        <div class="promo-banner">
-          <div style="font-size:13px;font-weight:700;">Яндекс + Плюс</div>
-          <h3>Дарим 1500 баллов Плюса</h3>
+        <div class="plus-banner">
+          <div class="plus-pill">Реклама ···</div>
+          <div class="plus-brand">Яндекс + Плюс</div>
+          <h2>Дарим 1500 баллов Плюса</h2>
           <p>Подарите близким год Плюса с Кинопоиском, Яндекс Музыкой и Книгами</p>
         </div>
       </div>
@@ -738,84 +382,46 @@
 
     <!-- Экран 2: Мои заказы -->
     <section id="screen-orders" class="screen">
-      <div class="header">
-        <button class="icon-btn" onclick="go('screen-transport')" aria-label="Назад">←</button>
-        <div class="header-center">
-          <div class="header-title">Мои заказы</div>
-        </div>
-        <div style="width:38px"></div>
+      <div class="topbar">
+        <button class="icon-btn" onclick="go('screen-transport')" aria-label="Назад"><svg width="24" height="24"><use href="#ico-back"/></svg></button>
+        <div class="topbar-center"><div class="topbar-title">Мои заказы</div></div>
+        <div style="width:40px;"></div>
       </div>
-
-      <div class="orders-pad">
-        <div class="day-label">25 декабря, пятница</div>
-        <div class="order-card">
-          <div class="order-main">
-            <div class="order-left">
-              <div class="order-bus">🚌</div>
+      <div class="orders-list">
+        <div class="day-title">25 декабря, пятница</div>
+        <div class="order-box">
+          <div class="order-top">
+            <div class="order-info">
+              <svg width="44" height="36"><use href="#ico-bus-blue"/></svg>
               <div>
-                <div class="order-title">Автобус 1</div>
-                <div class="order-status">Поездка по билету завершена</div>
+                <div class="order-title" data-bind="bus">Автобус 1</div>
+                <div class="order-sub">Поездка по билету завершена</div>
               </div>
             </div>
-            <div class="order-price">46,00₽</div>
+            <div class="order-sum" data-bind="priceOrder">46,00₽</div>
           </div>
-          <div class="order-actions">
-            <button class="order-btn" onclick="go('screen-ticket')">▦ Билет</button>
-            <button class="order-btn">🎧 Помощь</button>
-          </div>
-        </div>
-
-        <div class="order-card">
-          <div class="order-main">
-            <div class="order-left">
-              <div class="order-bus">🚌</div>
-              <div>
-                <div class="order-title">Автобус 1</div>
-                <div class="order-status canceled">Заказ отменён</div>
-              </div>
-            </div>
-            <div class="order-price">46,00₽</div>
+          <div class="order-btns">
+            <button class="order-btn" onclick="go('screen-ticket')"><svg width="20" height="20"><use href="#ico-qr"/></svg><span>Билет</span></button>
+            <button class="order-btn" onclick="openEditModal()"><svg width="20" height="20"><use href="#ico-headphones"/></svg><span>Изменить</span></button>
           </div>
         </div>
-
-        <div class="day-label">24 декабря, четверг</div>
-        <div class="order-card">
-          <div class="order-main">
-            <div class="order-left">
-              <div class="order-bus">🚌</div>
-              <div>
-                <div class="order-title">Автобус 1</div>
-                <div class="order-status">Поездка по билету завершена</div>
-              </div>
+        <div class="order-box">
+          <div class="order-top">
+            <div class="order-info">
+              <svg width="44" height="36"><use href="#ico-bus-blue"/></svg>
+              <div><div class="order-title" data-bind="bus">Автобус 1</div><div class="order-sub red">Заказ отменён</div></div>
             </div>
-            <div class="order-price">46,00₽</div>
+            <div class="order-sum" data-bind="priceOrder">46,00₽</div>
           </div>
         </div>
-
-        <div class="order-card">
-          <div class="order-main">
-            <div class="order-left">
-              <div class="order-bus">🚌</div>
-              <div>
-                <div class="order-title">Автобус 1</div>
-                <div class="order-status">Поездка по билету завершена</div>
-              </div>
+        <div class="day-title">24 декабря, четверг</div>
+        <div class="order-box">
+          <div class="order-top">
+            <div class="order-info">
+              <svg width="44" height="36"><use href="#ico-bus-blue"/></svg>
+              <div><div class="order-title" data-bind="bus">Автобус 1</div><div class="order-sub">Поездка по билету завершена</div></div>
             </div>
-            <div class="order-price">46,00₽</div>
-          </div>
-        </div>
-
-        <div class="day-label">23 декабря, среда</div>
-        <div class="order-card">
-          <div class="order-main">
-            <div class="order-left">
-              <div class="order-bus">🚌</div>
-              <div>
-                <div class="order-title">Автобус 1</div>
-                <div class="order-status">Поездка по билету завершена</div>
-              </div>
-            </div>
-            <div class="order-price">46,00₽</div>
+            <div class="order-sum" data-bind="priceOrder">46,00₽</div>
           </div>
         </div>
       </div>
@@ -823,144 +429,196 @@
 
     <!-- Экран 3: Оплата проезда -->
     <section id="screen-pay" class="screen">
-      <div class="header">
-        <button class="icon-btn" onclick="go('screen-transport')" aria-label="Назад">←</button>
-        <div class="header-center">
-          <div class="header-title">Оплата проезда</div>
-        </div>
-        <div style="width:38px"></div>
+      <div class="topbar">
+        <button class="icon-btn" onclick="go('screen-transport')" aria-label="Назад"><svg width="24" height="24"><use href="#ico-back"/></svg></button>
+        <div style="width:40px;"></div>
       </div>
-      <div class="pay-center">
-        <div class="spinner"></div>
-        <div style="font-size:17px;font-weight:600;margin-bottom:6px;">Поиск транспорта...</div>
-        <div style="font-size:14px;color:#6b7280;">Поднесите телефон к терминалу</div>
+      <div class="pay-page">
+        <div class="pay-h1">Оплата проезда</div>
+        <div class="pay-sub">Чтобы купить билет, выберите нужный транспорт</div>
+
+        <button class="transport-skeleton ready" onclick="issueTicketFromPay()">
+          <div>
+            <b data-bind="bus">Автобус 1</b>
+            <span data-bind="route">Речной порт - жилой массив Дербышки</span>
+          </div>
+          <b data-bind="priceShort">46₽</b>
+        </button>
+
+        <button class="transport-skeleton" onclick="openEditModal()" aria-label="Настроить транспорт"></button>
+
+        <div class="pay-form-card">
+          <div style="font-size:14px;font-weight:600;">Быстрая смена перед покупкой</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn-secondary" onclick="openEditModal()">Изменить данные</button>
+            <button class="btn-primary" onclick="issueTicketFromPay()">Оформить билет</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Экран 4: Мои билеты -->
     <section id="screen-ticket" class="screen active">
-      <div class="header blue-fade">
-        <button class="icon-btn" onclick="go('screen-orders')" aria-label="Назад">←</button>
-        <div class="header-center">
-          <div class="header-title">Мои билеты</div>
-          <div class="header-subtitle">Указано местное время</div>
+      <div class="topbar ticket-sky">
+        <button class="icon-btn" onclick="go('screen-orders')" aria-label="Назад"><svg width="24" height="24"><use href="#ico-back"/></svg></button>
+        <div class="topbar-center">
+          <div class="topbar-title">Мои билеты</div>
+          <div class="topbar-sub">Указано местное время</div>
         </div>
-        <button class="icon-btn" id="resetBtn" aria-label="Сбросить таймер">↻</button>
+        <button class="icon-btn" id="resetBtn" aria-label="Сбросить таймер"><svg width="22" height="22"><use href="#ico-reset"/></svg></button>
       </div>
 
-      <div class="ticket-scroll">
-        <div class="ticket-top" id="ticketTop">
-          <div class="bus-title">Автобус 1</div>
-          <div class="bus-route">Речной порт - жилой массив Дербышки</div>
+      <div class="ticket-body">
+        <div class="ticket-card-top" id="ticketTop">
+          <div class="ticket-bus" data-bind="bus">Автобус 1</div>
+          <div class="ticket-route" data-bind="route">Речной порт - жилой массив Дербышки</div>
         </div>
-        <div class="ticket-notch">
-          <div class="notch-line"></div>
-        </div>
-        <div class="ticket-bottom">
-          <div class="timer-label" id="timerLabel">Действует ещё</div>
-          <div class="timer-row">
-            <div class="timer-group">
-              <div class="digits">
-                <div class="digit-box" id="d0">6</div>
-                <div class="digit-box" id="d1">0</div>
-              </div>
-              <div class="unit">мин</div>
-            </div>
-            <div class="colon">:</div>
-            <div class="timer-group">
-              <div class="digits">
-                <div class="digit-box" id="d2">0</div>
-                <div class="digit-box" id="d3">0</div>
-              </div>
-              <div class="unit">сек</div>
-            </div>
-            <div class="colon">:</div>
-            <div class="timer-group">
-              <div class="digits">
-                <div class="digit-box" id="d4">0</div>
-                <div class="digit-box" id="d5">0</div>
-              </div>
-              <div class="unit">мс</div>
-            </div>
+        <div class="ticket-tear"><div class="tear-dash"></div></div>
+        <div class="ticket-card-bottom">
+          <div class="timer-caption" id="timerLabel">Действует ещё</div>
+          <div class="timer-flex">
+            <div class="t-col"><div class="t-pair"><div class="t-digit" id="d0">6</div><div class="t-digit" id="d1">0</div></div><div class="t-label">мин</div></div>
+            <div class="t-colon">:</div>
+            <div class="t-col"><div class="t-pair"><div class="t-digit" id="d2">0</div><div class="t-digit" id="d3">0</div></div><div class="t-label">сек</div></div>
+            <div class="t-colon">:</div>
+            <div class="t-col"><div class="t-pair"><div class="t-digit" id="d4">0</div><div class="t-digit" id="d5">0</div></div><div class="t-label">мс</div></div>
           </div>
         </div>
 
-        <div class="section-title">Детали</div>
-        <div class="detail-item">
-          <div>📄</div>
-          <div>
-            <div class="detail-label">Серия и номер</div>
-            <div class="detail-value">81 433544</div>
-          </div>
-        </div>
-        <div class="detail-item">
-          <div>???</div>
-          <div>
-            <div class="detail-label">Регистрационный номер</div>
-            <div class="detail-value">К884СА</div>
-          </div>
-        </div>
-        <div class="detail-item">
-          <div>💳</div>
-          <div>
-            <div class="detail-label">Бортовой номер</div>
-            <div class="detail-value">N°2594</div>
-          </div>
-        </div>
-        <div class="detail-item">
-          <div>🛞</div>
-          <div>
-            <div class="detail-label">Перевозчик</div>
-            <div class="detail-value">МУП ПАТП N°2</div>
-          </div>
-        </div>
-        <div class="detail-item">
-          <div>🕒</div>
-          <div>
-            <div class="detail-label">Действует до</div>
-            <div class="detail-value">25 декабря 2026г. до 13:10</div>
-          </div>
-        </div>
-        <div class="detail-item">
-          <div>⇅</div>
-          <div>
-            <div class="detail-label">Направление</div>
-            <div class="detail-value">В одну сторону</div>
-          </div>
-        </div>
-        <div class="detail-item">
-          <div>🎟</div>
-          <div>
-            <div class="detail-label">Количество билетов</div>
-            <div class="detail-value">1</div>
-          </div>
+        <div class="details-head-row">
+          <div class="details-heading">Детали</div>
+          <button class="edit-link-btn" onclick="openEditModal()">Изменить</button>
         </div>
 
-        <div class="section-title">Стоимость заказа</div>
-        <div class="price-card">
+        <div class="detail-row"><svg width="22" height="22"><use href="#ico-receipt"/></svg><div><div class="detail-k">Серия и номер</div><div class="detail-v" data-bind="serial">81 433544</div></div></div>
+        <div class="detail-row"><div style="width:28px;height:18px;border-radius:4px;background:#1c1d21;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">???</div><div><div class="detail-k">Регистрационный номер</div><div class="detail-v" data-bind="plate">К884СА</div></div></div>
+        <div class="detail-row"><div style="width:22px;text-align:center;">💳</div><div><div class="detail-k">Бортовой номер</div><div class="detail-v" data-bind="fleet">N°2594</div></div></div>
+        <div class="detail-row"><div style="width:22px;text-align:center;">🛞</div><div><div class="detail-k">Перевозчик</div><div class="detail-v" data-bind="carrier">МУП ПАТП N°2</div></div></div>
+        <div class="detail-row"><div style="width:22px;text-align:center;">🕒</div><div><div class="detail-k">Действует до</div><div class="detail-v" data-bind="validUntil">25 декабря 2026г. до 13:10</div></div></div>
+        <div class="detail-row"><div style="width:22px;text-align:center;">⇅</div><div><div class="detail-k">Направление</div><div class="detail-v" data-bind="direction">В одну сторону</div></div></div>
+        <div class="detail-row"><div style="width:22px;text-align:center;">🎟</div><div><div class="detail-k">Количество билетов</div><div class="detail-v" data-bind="count">1</div></div></div>
+
+        <div class="details-heading">Стоимость заказа</div>
+        <div class="summary-box">
           <span style="font-size:16px;font-weight:500;">Итого</span>
-          <span style="font-size:22px;font-weight:700;">46₽</span>
+          <span style="font-size:22px;font-weight:700;" data-bind="priceShort">46₽</span>
         </div>
 
-        <div class="actions-card">
-          <div class="action-row">🧾 Получить чек</div>
-          <div class="action-row">🎧 Обратиться в поддержку</div>
+        <div class="actions-box">
+          <div class="action-item" onclick="openEditModal()"><svg width="20" height="20"><use href="#ico-receipt"/></svg><span>Изменить данные билета</span></div>
+          <div class="action-item" onclick="resetTimer()"><svg width="20" height="20"><use href="#ico-headphones"/></svg><span>Сбросить таймер на 60 мин</span></div>
         </div>
       </div>
 
-      <div class="bottom-bar">
-        <button class="buy-more-btn" onclick="go('screen-pay')">+ Купить ещё</button>
+      <div class="sticky-footer">
+        <button class="buy-again" onclick="go('screen-pay')">
+          <span style="width:22px;height:22px;border-radius:50%;background:#1c1d21;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;">+</span>
+          <span>Купить ещё</span>
+        </button>
       </div>
     </section>
   </div>
 
+  <!-- Модалка редактирования -->
+  <div class="modal-backdrop" id="editModal" onclick="closeEditOnBackdrop(event)">
+    <div class="modal-sheet">
+      <div class="modal-title">Редактировать билет</div>
+      <div class="field"><label>Маршрут (например, Автобус 1)</label><input id="f_bus" type="text" /></div>
+      <div class="field"><label>Направление маршрута</label><input id="f_route" type="text" /></div>
+      <div class="field"><label>Серия и номер</label><input id="f_serial" type="text" /></div>
+      <div class="field"><label>Регистрационный номер (госномер)</label><input id="f_plate" type="text" /></div>
+      <div class="field"><label>Бортовой номер</label><input id="f_fleet" type="text" /></div>
+      <div class="field"><label>Перевозчик</label><input id="f_carrier" type="text" /></div>
+      <div class="field"><label>Действует до</label><input id="f_validUntil" type="text" /></div>
+      <div class="field"><label>Направление</label><input id="f_direction" type="text" /></div>
+      <div class="field"><label>Количество билетов</label><input id="f_count" type="text" /></div>
+      <div class="field"><label>Цена (число, например 46)</label><input id="f_price" type="number" /></div>
+      <div class="field"><label>Таймер (минут, по умолчанию 60)</label><input id="f_minutes" type="number" min="1" max="99" /></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeEditModal()">Отмена</button>
+        <button class="btn-primary" onclick="saveEditModal()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const DURATION_MS = 60 * 60 * 1000;
-    let endTime = Date.now() + DURATION_MS;
+    const STORAGE_KEY = 'go_ticket_data_v1';
+    const defaults = {
+      bus: 'Автобус 1',
+      route: 'Речной порт - жилой массив Дербышки',
+      serial: '81 433544',
+      plate: 'К884СА',
+      fleet: 'N°2594',
+      carrier: 'МУП ПАТП N°2',
+      validUntil: '25 декабря 2026г. до 13:10',
+      direction: 'В одну сторону',
+      count: '1',
+      price: '46',
+      minutes: 60
+    };
+
+    let data = { ...defaults };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved) data = { ...defaults, ...saved };
+    } catch (_) {}
+
+    let durationMs = (Number(data.minutes) || 60) * 60 * 1000;
+    let endTime = Date.now() + durationMs;
 
     const ticketTop = document.getElementById('ticketTop');
     const timerLabel = document.getElementById('timerLabel');
     const d = [0, 1, 2, 3, 4, 5].map(i => document.getElementById('d' + i));
+
+    function renderData() {
+      const priceNum = String(data.price || '46').replace(/[^\d.,]/g, '') || '46';
+      document.querySelectorAll('[data-bind="bus"]').forEach(el => el.textContent = data.bus);
+      document.querySelectorAll('[data-bind="route"]').forEach(el => el.textContent = data.route);
+      document.querySelectorAll('[data-bind="serial"]').forEach(el => el.textContent = data.serial);
+      document.querySelectorAll('[data-bind="plate"]').forEach(el => el.textContent = data.plate);
+      document.querySelectorAll('[data-bind="fleet"]').forEach(el => el.textContent = data.fleet);
+      document.querySelectorAll('[data-bind="carrier"]').forEach(el => el.textContent = data.carrier);
+      document.querySelectorAll('[data-bind="validUntil"]').forEach(el => el.textContent = data.validUntil);
+      document.querySelectorAll('[data-bind="direction"]').forEach(el => el.textContent = data.direction);
+      document.querySelectorAll('[data-bind="count"]').forEach(el => el.textContent = data.count);
+      document.querySelectorAll('[data-bind="priceShort"]').forEach(el => el.textContent = priceNum + '₽');
+      document.querySelectorAll('[data-bind="priceOrder"]').forEach(el => el.textContent = (priceNum.includes(',') ? priceNum : priceNum + ',00') + '₽');
+    }
+
+    function openEditModal() {
+      ['bus','route','serial','plate','fleet','carrier','validUntil','direction','count','price','minutes'].forEach(k => {
+        const inp = document.getElementById('f_' + k);
+        if (inp) inp.value = data[k];
+      });
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    function closeEditOnBackdrop(e) {
+      if (e.target.id === 'editModal') closeEditModal();
+    }
+
+    function saveEditModal() {
+      ['bus','route','serial','plate','fleet','carrier','validUntil','direction','count','price'].forEach(k => {
+        const val = document.getElementById('f_' + k).value.trim();
+        if (val !== '') data[k] = val;
+      });
+      const mins = Math.max(1, Math.min(99, Number(document.getElementById('f_minutes').value) || 60));
+      data.minutes = mins;
+      durationMs = mins * 60 * 1000;
+      endTime = Date.now() + durationMs;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      renderData();
+      closeEditModal();
+    }
+
+    function issueTicketFromPay() {
+      resetTimer();
+      go('screen-ticket');
+    }
 
     function go(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -972,7 +630,7 @@
     }
 
     function resetTimer() {
-      endTime = Date.now() + DURATION_MS;
+      endTime = Date.now() + durationMs;
       ticketTop.classList.remove('expired');
       timerLabel.textContent = 'Действует ещё';
     }
@@ -989,9 +647,7 @@
         String(secs).padStart(2, '0') +
         String(cs).padStart(2, '0');
 
-      for (let i = 0; i < 6; i++) {
-        d[i].textContent = str[i];
-      }
+      for (let i = 0; i < 6; i++) d[i].textContent = str[i];
 
       if (remaining <= 0) {
         ticketTop.classList.add('expired');
@@ -1004,6 +660,7 @@
       requestAnimationFrame(tick);
     }
 
+    renderData();
     document.getElementById('resetBtn').addEventListener('click', resetTimer);
     requestAnimationFrame(tick);
   </script>
